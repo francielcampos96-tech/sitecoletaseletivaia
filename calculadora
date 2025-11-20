@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pegada de carbono</title>
+
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: linear-gradient(135deg, #a8e6a3, #d7f8d2);
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      width: 420px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      animation: fadeIn 0.6s ease;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2b7a35;
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #2d4734;
+      display: block;
+      margin-top: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #b9d8b5;
+      background: #f7fff6;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #3fa65a;
+      box-shadow: 0 0 6px rgba(63,166,90,0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      border-radius: 12px;
+      border: none;
+      background: #34a853;
+      color: white;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2f964a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .result {
+      font-size: 18px;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #2b2b2b;
+      background: #f0fff0;
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 6px solid #34a853;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Calculadora de Pegada de Carbono</h2>
+
+    <label>Uso de transporte por semana (km)</label>
+    <input id="km" type="number" value="">
+
+    <label>Consumo de energia por mês (kWh)</label>
+    <input id="kwh" type="number" value="">
+
+    <label>Consumo de carne por semana (kg)</label>
+    <input id="meat" type="number" value="">
+
+    <button onclick="calc()">Calcular</button>
+
+    <div class="result" id="res">—</div>
+  </div>
+
+  <script>
+    const TRANSPORTE_FACTOR_KG_PER_KM = 0.19;
+    const ELECTRICITY_FACTOR_PER_KWH = 0.082; 
+    const MEAT_PER_MEAL_KG = 27; 
+
+    function calc() {
+      let km = Number(document.getElementById('km').value) || 0;
+      let kwh = Number(document.getElementById('kwh').value) || 0;
+      let meat = Number(document.getElementById('meat').value) || 0;
+
+      let co2Transporte = km * TRANSPORTE_FACTOR_KG_PER_KM; 
+      let co2Energia = (kwh / 4) * ELECTRICITY_FACTOR_PER_KWH; 
+      let co2Carne = meat * MEAT_PER_MEAL_KG; 
+
+      let totalSemana = (co2Transporte + co2Energia + co2Carne).toFixed(1);
+
+      let classificacao = "";
+      let dicas = "";
+
+      if (totalSemana < 80) {
+        classificacao = "Baixa emissão";
+        dicas = "Continue assim! Use caronas, transporte público, luz natural e teste receitas com menos carne.";
+      } else if (totalSemana < 190) {
+        classificacao = "Média emissão";
+        dicas = "Reduza deslocamentos planejando rotas e troque 2 refeições com carne por alternativas vegetais.";
+      } else {
+        classificacao = "Alta emissão";
+        dicas = "Evite viagens desnecessárias, reduza carne e desligue aparelhos em standby para diminuir o impacto.";
+      }
+
+      document.getElementById('res').innerHTML =
+        totalSemana + " kg de CO₂/semana<br><br>" +
+        "<strong>Classificação:</strong> " + classificacao + "<br>" +
+        "<strong>Dicas:</strong> " + dicas;
+    }
+  </script>
+</body>
+</html>
